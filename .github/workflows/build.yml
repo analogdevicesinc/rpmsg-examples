@@ -135,7 +135,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: sharc-firmware
+          name: adi-sharc-firmware
           path: |
             echo_example/rpmsg_echo_example_Core1/Debug/*.ldr
             echo_example/rpmsg_echo_example_Core1/Debug/*.dxe
@@ -156,8 +156,8 @@ jobs:
       - name: Archive firmware for release
         if: github.event_name == 'release'
         run: |
-          tar -cJvf sharc-firmware-${{ github.event.release.tag_name }}.tar.xz \
-            --transform "s|^|sharc-firmware-${{ github.event.release.tag_name }}/|" \
+          tar -cJvf adi-sharc-firmware-${{ github.event.release.tag_name }}.tar.xz \
+            --transform "s|^|adi-sharc-firmware-${{ github.event.release.tag_name }}/|" \
             Makefile \
             echo_example/rpmsg_echo_example_Core1/Debug/*.ldr \
             echo_example/rpmsg_echo_example_Core1/Debug/*.dxe \
@@ -180,5 +180,5 @@ jobs:
         if: github.event_name == 'release'
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: sharc-firmware-${{ github.event.release.tag_name }}.tar.xz
+          file: adi-sharc-firmware-${{ github.event.release.tag_name }}.tar.xz
           tag: ${{ github.ref }}
