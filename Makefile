@@ -7,7 +7,7 @@ DESTDIR      ?=
 INSTALL      ?= install
 INSTALL_DATA ?= $(INSTALL) -m 0644
 
-firmwaredir   = /lib/firmware/adi
+firmwaredir   = /usr/lib/firmware/adi
 
 .PHONY: all install
 
